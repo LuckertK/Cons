@@ -11,7 +11,7 @@ const Projects = () => {
             name: "Conjunto Residencial Canaria 74",
             location: "Zona Norte, Montería",
             type: "Conjunto Residencial",
-            image: "/assets/ImagenesMc/Canaria74.jpeg",
+            image: "/assets/ImagenesCanaria/Canaria74.jpeg",
             icon: <Home size={20} />
         },
         {
@@ -19,7 +19,7 @@ const Projects = () => {
             name: "La Castellana",
             location: "Montería",
             type: "Casas",
-            image: "/assets/ImagenesMc/CassasLaCastellana.jpeg",
+            image: "/assets/ImagenesCanaria/CassasLaCastellana.jpeg",
             icon: <Home size={20} />
         },
         {
@@ -27,7 +27,7 @@ const Projects = () => {
             name: "Urbanización Monteverde",
             location: "Montería",
             type: "Casas",
-            image: "/assets/ImagenesMc/UrbMonteverde.jpeg",
+            image: "/assets/ImagenesCanaria/UrbMonteverde.jpeg",
             icon: <Home size={20} />
         },
         {
@@ -35,7 +35,7 @@ const Projects = () => {
             name: "Urb. Guadalupe",
             location: "Montería",
             type: "Casas",
-            image: "/assets/ImagenesMc/UrbGuadalupe.jpeg",
+            image: "/assets/ImagenesCanaria/UrbGuadalupe.jpeg",
             icon: <Home size={20} />
         },
         {
@@ -49,50 +49,50 @@ const Projects = () => {
     ];
 
     return (
-        <section id="proyectos" className="py-20 bg-white relative">
-            <div className="container mx-auto px-4">
-                <div className="text-center mb-16">
-                    <h3 className="text-primary font-bold text-lg mb-2 uppercase tracking-wider">Nuestro Portafolio</h3>
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Proyectos Destacados</h2>
-                    <div className="w-24 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+        <section id="proyectos" className="py-16 sm:py-20 lg:py-24 bg-white w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12 sm:mb-16">
+                    <p className="text-primary font-bold text-sm uppercase tracking-wider mb-2">Nuestro Portafolio</p>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">Proyectos Destacados</h2>
+                    <div className="w-20 h-1 bg-primary mx-auto mt-4 rounded-full" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                     {projects.map((project, index) => (
                         <motion.div
                             key={project.id}
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            transition={{ duration: 0.5, delay: index * 0.08 }}
                             viewport={{ once: true }}
-                            className="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white"
+                            className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-white cursor-pointer"
                         >
-                            <div className="h-64 overflow-hidden">
+                            <div className="h-52 sm:h-60 overflow-hidden">
                                 <img
                                     src={project.image}
                                     alt={project.name}
                                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
                             </div>
 
-                            <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            <div className="absolute top-3 left-3 bg-primary text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
                                 {project.type}
                             </div>
 
-                            <div className="p-6 relative">
-                                <h3 className="text-xl font-bold text-gray-800 mb-2 group-hover:text-primary transition-colors">
+                            <div className="p-4 sm:p-6 relative">
+                                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-1.5 group-hover:text-primary transition-colors leading-tight">
                                     {project.name}
                                 </h3>
                                 <div className="flex items-center text-gray-500 mb-4">
-                                    <MapPin size={16} className="mr-1" />
-                                    <span className="text-sm">{project.location}</span>
+                                    <MapPin size={14} className="mr-1 flex-shrink-0" />
+                                    <span className="text-xs sm:text-sm truncate">{project.location}</span>
                                 </div>
 
-                                <div className="flex justify-between items-center mt-4">
-                                    <button className="text-primary font-bold text-sm uppercase tracking-wider group-hover:underline">
+                                <div className="flex justify-between items-center">
+                                    <span className="text-primary font-bold text-xs uppercase tracking-wider group-hover:underline">
                                         Ver Detalles
-                                    </button>
+                                    </span>
                                     <button
                                         onClick={(e) => {
                                             e.stopPropagation();
@@ -100,7 +100,7 @@ const Projects = () => {
                                         }}
                                         className="flex items-center gap-1 bg-gray-100 hover:bg-primary hover:text-white text-gray-700 text-xs font-bold px-3 py-2 rounded-full transition-all duration-300"
                                     >
-                                        <MapPin size={14} />
+                                        <MapPin size={12} />
                                         Ver Mapa
                                     </button>
                                 </div>
@@ -109,10 +109,10 @@ const Projects = () => {
                     ))}
                 </div>
 
-                <div className="text-center mt-12">
+                <div className="text-center mt-10 sm:mt-12">
                     <a
                         href="#contactanos"
-                        className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-bold transition-all duration-300"
+                        className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-7 sm:px-10 py-3 rounded-full font-bold text-sm sm:text-base transition-all duration-300"
                     >
                         Ver Todos los Proyectos
                     </a>
@@ -126,33 +126,33 @@ const Projects = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm"
                         onClick={() => setSelectedProject(null)}
                     >
                         <motion.div
                             initial={{ scale: 0.9, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden relative"
+                            className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <div className="flex justify-between items-center p-4 border-b">
-                                <div>
-                                    <h3 className="text-xl font-bold text-gray-800">{selectedProject.name}</h3>
-                                    <p className="text-sm text-gray-500 flex items-center">
-                                        <MapPin size={14} className="mr-1" />
+                            <div className="flex justify-between items-center p-4 sm:p-5 border-b">
+                                <div className="min-w-0">
+                                    <h3 className="text-base sm:text-xl font-bold text-gray-800 truncate">{selectedProject.name}</h3>
+                                    <p className="text-xs sm:text-sm text-gray-500 flex items-center mt-0.5">
+                                        <MapPin size={12} className="mr-1 flex-shrink-0" />
                                         {selectedProject.location}
                                     </p>
                                 </div>
                                 <button
                                     onClick={() => setSelectedProject(null)}
-                                    className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                                    className="ml-3 p-2 hover:bg-gray-100 rounded-full transition-colors flex-shrink-0"
                                 >
-                                    <X size={24} className="text-gray-500" />
+                                    <X size={20} className="text-gray-500" />
                                 </button>
                             </div>
 
-                            <div className="h-[400px] w-full bg-gray-100 relative">
+                            <div className="h-56 sm:h-80 md:h-96 w-full bg-gray-100 relative">
                                 <iframe
                                     width="100%"
                                     height="100%"
@@ -162,15 +162,16 @@ const Projects = () => {
                                     marginWidth="0"
                                     src={`https://maps.google.com/maps?q=${encodeURIComponent(selectedProject.name + " " + selectedProject.location)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                                     className="absolute inset-0"
-                                ></iframe>
-                                <div className="absolute bottom-4 right-4">
+                                    title={`Mapa de ${selectedProject.name}`}
+                                />
+                                <div className="absolute bottom-3 right-3">
                                     <a
                                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedProject.name + " " + selectedProject.location)}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="bg-white text-primary px-4 py-2 rounded-lg shadow-lg text-sm font-bold flex items-center gap-2 hover:bg-gray-50 transition-colors"
+                                        className="bg-white text-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:bg-gray-50 transition-colors"
                                     >
-                                        <ExternalLink size={16} />
+                                        <ExternalLink size={14} />
                                         Abrir en Google Maps
                                     </a>
                                 </div>

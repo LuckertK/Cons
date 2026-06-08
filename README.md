@@ -1,16 +1,41 @@
-# React + Vite
+# Canaria Constructora - Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web oficial y responsivo de **Canaria Constructora**, una empresa líder en proyectos residenciales, lotes campestres y urbanismo en la región de Montería y Córdoba, Colombia.
 
-Currently, two official plugins are available:
+## Tecnologías Utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - Librería para la interfaz de usuario.
+- **Vite** - Herramienta de compilación rápida.
+- **Tailwind CSS v4** - Framework de diseño y estilos.
+- **Framer Motion** - Animaciones fluidas e interactivas.
+- **Lucide React** - Set de iconos modernos.
 
-## React Compiler
+## Estructura del Proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/components/` - Componentes modulares de la interfaz (Navbar, Hero, About, Services, Projects, Contact, Footer).
+- `public/assets/` - Imágenes y recursos estáticos del proyecto (incluyendo la carpeta `ImagenesCanaria`).
+- `eslint.config.js` - Configuración de análisis de código estático (ESLint v9).
 
-## Expanding the ESLint configuration
+## Instalación y Desarrollo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Para ejecutar el proyecto localmente, sigue los siguientes pasos:
+
+1. Instalar las dependencias:
+   ```bash
+   npm install
+   ```
+
+2. Iniciar el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+
+3. Compilar para producción:
+   ```bash
+   npm run build
+   ```
+
+4. Ejecutar el linter para verificar el estilo del código:
+   ```bash
+   npm run lint
+   ```

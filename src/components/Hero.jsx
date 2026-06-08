@@ -1,49 +1,50 @@
 import { motion } from 'framer-motion';
 
 const Hero = () => {
-    // Using the user-provided image
     const heroImage = "/assets/MonteriaAerero.jpeg";
 
     return (
-        <section id="inicio" className="relative h-[90vh] flex items-center overflow-hidden">
+        <section id="inicio" className="relative w-full min-h-[85vh] flex items-center overflow-hidden">
             {/* Background Image with Overlay */}
             <div className="absolute inset-0 z-0">
                 <img
                     src={heroImage}
-                    alt="Construction Site"
-                    className="w-full h-full object-cover"
+                    alt="Montería aérea"
+                    className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/40"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/30" />
             </div>
 
-            <div className="container mx-auto px-4 relative z-10 text-white">
+            {/* Content */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl"
                 >
-                    <h2 className="text-xl md:text-2xl font-light mb-4 text-secondary">
+                    <p className="text-sm sm:text-base md:text-lg font-light mb-3 text-blue-200 uppercase tracking-widest">
                         Construyendo el Futuro de Montería
-                    </h2>
-                    <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                        Calidad, Innovación y <span className="text-blue-300">Confianza</span>
+                    </p>
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-white">
+                        Calidad, Innovación y{' '}
+                        <span className="text-blue-300">Confianza</span>
                     </h1>
-                    <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl leading-relaxed">
-                        En MC Constructores transformamos espacios y creamos hogares.
+                    <p className="text-sm sm:text-base md:text-lg text-gray-200 mb-8 max-w-xl leading-relaxed">
+                        En Canaria Constructora transformamos espacios y creamos hogares.
                         Especialistas en proyectos residenciales, lotes campestres y urbanismo
                         en la región de Córdoba.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <a
                             href="#proyectos"
-                            className="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg text-center transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                            className="bg-white text-primary hover:bg-gray-100 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base text-center transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 transform"
                         >
                             Ver Proyectos
                         </a>
                         <a
                             href="#contactanos"
-                            className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg text-center transition-all bg-opacity-20 backdrop-blur-sm"
+                            className="border-2 border-white text-white hover:bg-white/15 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base text-center transition-all backdrop-blur-sm"
                         >
                             Contáctanos
                         </a>
@@ -51,8 +52,8 @@ const Hero = () => {
                 </motion.div>
             </div>
 
-            {/* Decorative Elements */}
-            <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-secondary to-transparent"></div>
+            {/* Bottom fade */}
+            <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-secondary to-transparent z-10" />
         </section>
     );
 };
